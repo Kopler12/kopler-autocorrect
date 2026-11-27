@@ -13,6 +13,11 @@ LINE = (
 
 
 def main():
+    # The gate scores /output/entry.txt as valid only when it is UTF-8 text
+    # of 1 to 199 characters, not only white space: refuse to write a line
+    # that would fail it instead of submitting a dead entry.
+    if not 1 <= len(LINE) <= 199 or not LINE.strip():
+        raise SystemExit("entry line must be 1-199 non-blank characters")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
